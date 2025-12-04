@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redirecting…</title>
+
+  <!-- Google Analytics – replace G-XXXXXXX with your GA4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX', { 'send_page_view': true });
+  </script>
+
+  <script>
+    // Your fixed destination link
+    const DESTINATION = "https://t.co/Gb7VSvvfx0";
+
+    // Optional: Add UTM tags so traffic sources show up clearly
+    function addUTM(url){
+      const u = new URL(url);
+      const p = u.searchParams;
+      if (!p.has("utm_source")) p.set("utm_source", "github-onetag");
+      if (!p.has("utm_medium")) p.set("utm_medium", "redirect");
+      if (!p.has("utm_campaign")) p.set("utm_campaign", "one-link");
+      return u.toString();
+    }
+
+    const finalURL = addUTM(DESTINATION);
+
+    // Redirect after brief delay so GA fires
+    setTimeout(() => {
+      window.location.replace(finalURL);
+    }, 450);
+  </script>
+
+</head>
+<body>
+  <p>Redirecting… If not redirected, <a href="https://t.co/Gb7VSvvfx0">click here</a>.</p>
+</body>
+</html>
